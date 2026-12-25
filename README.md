@@ -17,6 +17,7 @@ Poi apri <http://localhost:8000>. Font e librerie sono nel repository: la pagina
 | File | Contenuto |
 | --- | --- |
 | `index.html` | Testi e comandi degli otto capitoli |
+| `privacy.html` | Informativa privacy e cookie |
 | `css/style.css` | Palette, tipografia, layout per telefono e desktop |
 | `js/movement.js` | Modello 3D: ruote, scappamento, bilanciere, ponti, cassa |
 | `js/app.js` | Luci, regia legata allo scroll, etichette, comandi, suono |
@@ -48,3 +49,11 @@ Il bilanciere batte a 3 Hz (21.600 alternanze all'ora) e la ruota di scappamento
 | [Lenis](https://lenis.darkroom.engineering) 1.3.11 | Scroll morbido | [MIT](licenses/lenis.txt) |
 | [Anybody](https://github.com/Etcetera-Type-Co/Anybody) | Titoli | [SIL OFL 1.1](fonts/OFL-Anybody.txt) |
 | [Instrument Sans](https://github.com/Instrument/instrument-sans) | Testi | [SIL OFL 1.1](fonts/OFL-InstrumentSans.txt) |
+
+## Licenza
+
+Il codice del progetto è di jbrodo, con [licenza MIT](LICENSE). I componenti in `vendor/` e `fonts/` non rientrano nella licenza MIT del progetto e mantengono la propria: in particolare GSAP non è open source.
+
+## Privacy
+
+Il sito non usa cookie né tracciamento. Vedi l'[informativa](privacy.html).
