@@ -1,0 +1,8 @@
+GSAP 3.13.0 e ScrollTrigger 3.13.0
+Copyright 2025, GreenSock. All rights reserved.
+
+Licenza: Standard "No Charge" GSAP License (Webflow). Non è una licenza open source.
+Testo in vigore: https://gsap.com/community/standard-license/
+
+I file vendor/gsap.min.js e vendor/ScrollTrigger.min.js sono copie non modificate
+e restano soggetti a quella licenza, qualunque sia la licenza del resto del progetto.

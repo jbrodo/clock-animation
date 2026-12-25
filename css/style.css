@@ -1,4 +1,6 @@
 /* Acciaio azzurrato, ottone, rubino. Una sola palette per entrambi i temi. */
+@font-face{font-family:Anybody;src:url(../fonts/anybody-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--steel:#2a3fd6;--deep:#121a7a;--ink:#f3f5ff;--soft:#c9d0ff;--ruby:#ff3f6c;--brass:#f2cd84;--line:#ffffff40;--g:max(18px,4.5vw)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--deep)}
