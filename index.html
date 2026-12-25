@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dentro un orologio meccanico</title>
+<meta name="claude:search" content="Spiegazione interattiva in 3D di come funziona un orologio meccanico. Scorrendo, l'orologio si smonta in una vista esplosa e mostra molla, treno di ingranaggi, scappamento, bilanciere e minuteria in movimento, con rallentatore, carica regolabile e un banco di prova finale. Fondo blu acciaio, ottone e rubini. Esploso di orologio, animated exploded watch movement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<svg id="wires" aria-hidden="true"></svg>
+<div id="scrim" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div>
+
+<header>
+  <button id="play" aria-pressed="true">Pausa</button>
+  <button id="sound" aria-pressed="false">Attiva il ticchettio</button>
+</header>
+<nav id="track" aria-label="Capitoli"></nav>
+
+<main id="main">
+  <section id="orologio"><div class="hold"><div class="panel">
+    <h1>Dentro un orologio meccanico</h1>
+    <p>Nessuna batteria: solo una molla, cinque ruote e un bilanciere che batte sei colpi al secondo. Scorri per smontarlo, trascina per girarlo.</p>
+    <a class="cta" href="#esploso">Smonta l'orologio</a>
+    <p class="note" id="load" role="status">Carico il modello 3D…</p>
+  </div></div></section>
+
+  <section id="esploso"><div class="hold"><div class="panel">
+    <h2>Tutti i pezzi, uno sopra l'altro</h2>
+    <p>Dal vetro al fondello, ogni strato si stacca lungo lo stesso asse. In mezzo c'è la platina, la base su cui è montato tutto il resto.</p>
+  </div></div></section>
+
+  <section id="energia"><div class="hold"><div class="panel">
+    <h2>La molla immagazzina l'energia</h2>
+    <p>Girando la corona, un nastro d'acciaio si avvolge attorno all'albero del bariletto. Svolgendosi lo fa girare per circa 40 ore.</p>
+    <label class="row" for="charge"><span>Carica</span><output id="chargeOut">32 ore</output></label>
+    <input type="range" id="charge" min="0" max="40" step="0.5" value="32">
+    <svg id="ampChart" role="img" aria-label="Ampiezza del bilanciere in funzione delle ore di carica"></svg>
+    <p class="note" id="ampNote"></p>
+  </div></div></section>
+
+  <section id="treno"><div class="hold"><div class="panel">
+    <h2>Il treno moltiplica la velocità</h2>
+    <p>Ogni ruota grande spinge un pignone piccolo, e la successiva gira più in fretta. A ogni giro del bariletto, la ruota di scappamento ne fa 4.800.</p>
+    <ul id="rings" aria-label="Tempo per un giro completo"></ul>
+  </div></div></section>
+
+  <section id="scappamento"><div class="hold"><div class="panel">
+    <h2>Lo scappamento lascia passare un dente alla volta</h2>
+    <p>Due rubini sull'àncora fermano la ruota a turno. A ogni sblocco il dente dà una spinta al bilanciere: quel colpo è il tic.</p>
+    <ol id="phases"><li>Riposo</li><li>Sblocco</li><li>Impulso</li></ol>
+    <div class="seg" role="group" aria-label="Velocità" id="slow">
+      <button data-s="1">Reale</button><button data-s=".1">10× più lento</button><button data-s=".02">50× più lento</button>
+    </div>
+  </div></div></section>
+
+  <section id="bilanciere"><div class="hold"><div class="panel">
+    <h2>Il bilanciere tiene il tempo</h2>
+    <p>La spirale lo richiama sempre al centro, come la gravità con un pendolo. Oscillazione ampia o stretta, la durata resta quasi la stessa.</p>
+    <canvas id="wave" role="img" aria-label="Angolo del bilanciere nel tempo"></canvas>
+    <dl><div><dt>Alternanze all'ora</dt><dd data-n="21600">21.600</dd></div><div><dt>Angolo ora</dt><dd id="ang">0°</dd></div></dl>
+  </div></div></section>
+
+  <section id="minuteria"><div class="hold"><div class="panel">
+    <h2>Dodici giri diventano uno</h2>
+    <p>Sotto il quadrante, due riduzioni (12:36 e 10:40) rallentano la lancetta delle ore di 12 volte. Il pignone dei minuti slitta: per questo puoi regolare l'ora senza forzare il treno.</p>
+    <label class="row" for="setTime"><span>Sposta le lancette</span><output id="timeOut">0 min</output></label>
+    <input type="range" id="setTime" min="0" max="720" step="1" value="0">
+  </div></div></section>
+
+  <section id="officina"><div class="hold"><div class="panel lab">
+    <h2>Ora smontalo tu</h2>
+    <label class="row" for="boom"><span>Esplosione</span><output id="boomOut">0%</output></label>
+    <input type="range" id="boom" min="0" max="100" value="0">
+    <div class="seg" role="group" aria-label="Vista" id="views">
+      <button data-v="front">Fronte</button><button data-v="side">Lato</button><button data-v="back">Retro</button>
+    </div>
+    <div class="seg" role="group" aria-label="Velocità" id="speeds">
+      <button data-s=".05">Rallenta</button><button data-s="1">Reale</button><button data-s="60">60×</button>
+    </div>
+    <div id="parts" role="group" aria-label="Pezzi"></div>
+    <p id="partInfo" aria-live="polite">Tocca un pezzo, qui o sul modello, per sapere a cosa serve.</p>
+    <p class="note">Modello didattico: rapporti e denti sono coerenti tra loro, ma non copiano un calibro reale.</p>
+  </div></div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.2.2/dist/bundles/anime.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/movement.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
